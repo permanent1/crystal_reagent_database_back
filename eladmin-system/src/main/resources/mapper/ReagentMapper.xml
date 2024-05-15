@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="me.zhengjie.modules.database.mapper.ReagentMapper">
+    <resultMap id="BaseResultMap" type="me.zhengjie.modules.database.domain.Reagent">
+        <id column="reagent_id" property="reagentId"/>
+        <result column="name" property="name"/>
+        <result column="kind_id" property="kindId"/>
+        <result column="method" property="method"/>
+        <result column="energy_vacuum" property="energyVacuum"/>
+        <result column="energy_smd" property="energySmd"/>
+        <result column="solvation_free_energy" property="solvationFreeEnergy"/>
+        <result column="homo_minus_1" property="homoMinus1"/>
+        <result column="homo" property="homo"/>
+        <result column="lumo" property="lumo"/>
+        <result column="lumo_plus_1" property="lumoPlus1"/>
+        <result column="homo_lumo_gap" property="homoLumoGap"/>
+        <result column="zero_point_correction" property="zeroPointCorrection"/>
+        <result column="zpve" property="zpve"/>
+        <result column="vea" property="vea"/>
+        <result column="vip" property="vip"/>
+        <result column="fundamental_gap" property="fundamentalGap"/>
+        <result column="dipole_moment" property="dipoleMoment"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        reagent_id, name, kind_id, method, energy_vacuum, energy_smd, solvation_free_energy, homo_minus_1, homo, lumo, lumo_plus_1, homo_lumo_gap, zero_point_correction, zpve, vea, vip, fundamental_gap, dipole_moment, create_time, update_time
+    </sql>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from db_reagent
+        <where>
+            <if test="criteria.name != null">
+                and name like concat('%',#{criteria.name},'%')
+            </if>
+            <if test="criteria.updateTime != null and criteria.updateTime.size() > 0">
+                AND update_time BETWEEN #{criteria.updateTime[0]} AND #{criteria.updateTime[1]}
+            </if>
+        </where>
+        order by reagent_id desc
+    </select>
+</mapper>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="me.zhengjie.modules.database.mapper.CrystalMapper">
+    <resultMap id="BaseResultMap" type="me.zhengjie.modules.database.domain.Crystal">
+        <id column="crystal_id" property="crystalId"/>
+        <result column="name" property="name"/>
+        <result column="kind_id" property="kindId"/>
+        <result column="element_composition" property="elementComposition"/>
+        <result column="chemical_formula" property="chemicalFormula"/>
+        <result column="crystal_structure" property="crystalStructure"/>
+        <result column="crystal_space_group" property="crystalSpaceGroup"/>
+        <result column="main_cleavage_plane1" property="mainCleavagePlane1"/>
+        <result column="main_cleavage_plane1_sideview" property="mainCleavagePlane1Sideview"/>
+        <result column="main_cleavage_plane1_topview" property="mainCleavagePlane1Topview"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="calculation_method_1" property="calculationMethod1"/>
+        <result column="election_energy_ev_1" property="electionEnergyEv1"/>
+        <result column="charge_distribution_1" property="chargeDistribution1"/>
+        <result column="band_gap_1" property="bandGap1"/>
+        <result column="energy_band_1" property="energyBand1"/>
+        <result column="density_of_state_1" property="densityOfState1"/>
+        <result column="calculation_method_2" property="calculationMethod2"/>
+        <result column="number_of_atomic_layers_1" property="numberOfAtomicLayers1"/>
+        <result column="surface_energy_jm2_1" property="surfaceEnergyJm21"/>
+        <result column="charge_distribution_2" property="chargeDistribution2"/>
+        <result column="band_gap_ev_2" property="bandGapEv2"/>
+        <result column="energy_band_2" property="energyBand2"/>
+        <result column="density_of_state_2" property="densityOfState2"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        crystal_id, name, kind_id, element_composition, chemical_formula, crystal_structure, crystal_space_group, main_cleavage_plane1, main_cleavage_plane1_sideview, main_cleavage_plane1_topview, create_time, update_time, calculation_method_1, election_energy_ev_1, charge_distribution_1, band_gap_1, energy_band_1, density_of_state_1, calculation_method_2, number_of_atomic_layers_1, surface_energy_jm2_1, charge_distribution_2, band_gap_ev_2, energy_band_2, density_of_state_2
+    </sql>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from db_crystal
+        <where>
+            <if test="criteria.name != null">
+                and name like concat('%',#{criteria.name},'%')
+            </if>
+            <if test="criteria.chemicalFormula != null">
+                and chemical_formula like concat('%',#{criteria.chemicalFormula},'%')
+            </if>
+            <if test="criteria.updateTime != null and criteria.updateTime.size() > 0">
+                AND update_time BETWEEN #{criteria.updateTime[0]} AND #{criteria.updateTime[1]}
+            </if>
+        </where>
+        order by crystal_id desc
+    </select>
+</mapper>
